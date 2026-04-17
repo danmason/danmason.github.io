@@ -1,0 +1,73 @@
+---
+// Navbar.astro
+const links = [
+  { href: "/blog.html", label: "Blog"},
+  { href: "/about.html", label: "About" },
+];
+const currentPath = Astro.url.pathname;
+---
+<nav
+  x-data="{ open: false }"
+  class="bg-slate-900 text-white shadow-md"
+>
+  <div class="mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between">
+        <div class="flex items-center h-16">
+            <a href="/" class="text-2xl font-bold">Very.Functional</a>
+        </div>
+        <div class="flex items-center justify-end h-16">
+            <!-- Mobile toggle -->
+            <div class="lg:hidden">
+                <button
+                @click="open = !open"
+                class="text-white focus:outline-none"
+                aria-label="Toggle menu"
+                >
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2"
+                    viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                    <path :class="{ 'hidden': open }" d="M4 6h16M4 12h16M4 18h16" />
+                    <path :class="{ 'hidden': !open }" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+                </button>
+            </div>
+
+            <!-- Links -->
+            <div class="hidden lg:flex text-sm font-semibold">
+                {links.map((link, i, arr) => {
+                const isActive = currentPath === link.href;
+                return (
+                    <a
+                    href={link.href}
+                    class={`text-md px-3 py-1 font-bold ${
+                        isActive ? "underline text-white" : "hover:underline"
+                    } ${i < arr.length - 1 ? "border-r border-white" : ""}`}
+                    >
+                    {link.label}
+                    </a>
+                );
+                })}
+            </div>
+        </div>
+    </div>
+    
+  </div>
+
+  <!-- Mobile menu -->
+  <div x-show="open" class="lg:hidden px-4 pb-3">
+    <div class="flex flex-col space-y-2">
+      {links.map(link => {
+        const isActive = currentPath === link.href;
+        return (
+          <a
+            href={link.href}
+            class={`block px-3 py-2 rounded font-bold ${
+              isActive ? "bg-violet-700 text-white" : "hover:bg-purple-800"
+            }`}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</nav>
