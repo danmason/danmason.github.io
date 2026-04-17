@@ -23,8 +23,8 @@ All commands are run from the root of the project, from a terminal:
 
 ## Useful links
 
-Astro documentation: https://docs.astro.build
-Tailwind documentation: https://tailwindcss.com/docs/installation
+- Astro documentation: https://docs.astro.build
+- Tailwind documentation: https://tailwindcss.com/docs/installation
 
 ## Credits
 
